@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Khata | Apni Dukaan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="announcement">
+    ✦ Your Neighbourhood Store, Just a Click Away ✦
+</div>
+
+<header>
+    <a class="logo" href="#" data-page="home">
+        <svg class="brand-mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs>
+                <linearGradient id="logo-purple" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#392879"/>
+                    <stop offset="1" stop-color="#98479a"/>
+                </linearGradient>
+                <linearGradient id="logo-page" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fffdf5"/>
+                    <stop offset="1" stop-color="#e8e4d9"/>
+                </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="98" fill="#00a84f"/>
+            <circle cx="100" cy="100" r="84" fill="#00b59b"/>
+            <circle cx="100" cy="100" r="76" fill="url(#logo-purple)"/>
+            <rect x="36" y="65" width="128" height="80" rx="5" fill="#607b91" stroke="#343941" stroke-width="3"/>
+            <path d="M43 61 Q73 52 98 65 V139 Q72 126 43 137 Z" fill="url(#logo-page)" stroke="#343941" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M102 65 Q128 52 157 61 V137 Q128 126 102 139 Z" fill="url(#logo-page)" stroke="#343941" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M100 66 V140" fill="none" stroke="#343941" stroke-width="2"/>
+            <path d="M111 60 L132 57 V88 L121 80 L111 88 Z" fill="#f5a623" stroke="#343941" stroke-width="2" stroke-linejoin="round"/>
+            <text x="73" y="99" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#111">ONLINE</text>
+            <text x="132" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="1" fill="#111">KHATA</text>
+        </svg>
+        <span>
+            <strong>ONLINE KHATA</strong>
+            <small>APNI DUKAAN, APNA PARIVAAR</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="navbar" aria-expanded="false">☰</button>
+
+    <nav id="navbar">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="shop">Shop</button>
+        <button class="nav-link" data-page="dashboard">Dashboard</button>
+        <button class="nav-link" data-page="about">About Us</button>
+    </nav>
+
+    <button class="cart-btn" id="openCart" aria-label="Open shopping cart, 0 items">
+        🛒 Cart <span id="cartCount" aria-hidden="true">0</span>
+    </button>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+<section class="page active" id="page-home">
+
+    <div class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">WELCOME TO YOUR LOCAL KIRANA</span>
+
+            <h1>
+                Everyday Essentials.
+                <em>Neighbourhood Prices.</em>
+            </h1>
+
+            <p>
+                From your morning chai to tonight's dinner,
+                find everything you need at your favourite
+                neighbourhood grocery store.
+            </p>
+
+            <button class="primary-btn" data-go="shop">
+                Explore Shop →
+            </button>
+
+            <button class="secondary-btn" data-go="dashboard">
+                My Khata
+            </button>
+
+            <div class="hero-note">
+                <span aria-hidden="true">🧑‍🌾</span> Everyday essentials, made easy to order
+            </div>
+            <div class="hero-perks" aria-label="Shopping highlights">
+                <span>✓ Browse local essentials</span>
+                <span>✓ Choose your payment preference</span>
+                <span>✓ Track orders in your Khata</span>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="sun"></div>
+            <div class="grocery-bag">🥬 🥖 🥛 🍎</div>
+            <div class="floating-note"><span aria-hidden="true">🌾</span> Everyday essentials</div>
+        </div>
+    </div>
+
+    <section class="content-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">EXPLORE OUR STORE</span>
+                <h2>Shop by Category</h2>
+            </div>
+        </div>
+
+        <div class="category-grid">
+            <button class="category-card" data-category="Staples">
+                🌾 <strong>Staples</strong>
+                <small>Rice, Flour & Dal</small>
+            </button>
+
+            <button class="category-card" data-category="Spices">
+                🌶️ <strong>Spices</strong>
+                <small>Flavour your food</small>
+            </button>
+
+            <button class="category-card" data-category="Dairy">
+                🥛 <strong>Dairy & Eggs</strong>
+                <small>Fresh everyday</small>
+            </button>
+
+            <button class="category-card" data-category="Snacks">
+                🍪 <strong>Snacks</strong>
+                <small>Little treats</small>
+            </button>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">CUSTOMER FAVOURITES</span>
+                <h2>Popular Products</h2>
+            </div>
+            <button class="text-link" data-go="shop">
+                View All →
+            </button>
+        </div>
+
+        <div class="product-grid" id="featuredProducts"></div>
+    </section>
+
+    <div class="khata-banner">
+        <div>
+            <span class="eyebrow">YOUR SHOPPING, YOUR WAY</span>
+            <h2>A Simple Khata for Everyday Convenience.</h2>
+            <p>Track your orders, payments and delivery updates.</p>
+            <button class="light-btn" data-go="dashboard">
+                Open Dashboard →
+            </button>
+        </div>
+        <div class="banner-icon">📒</div>
+    </div>
+
+</section>
+
+
+<!-- SHOP PAGE -->
+<section class="page" id="page-shop">
+
+    <div class="page-heading">
+        <span class="eyebrow">THE LOCAL STORE ONLINE</span>
+        <h1>Our Grocery <em>Corner.</em></h1>
+        <p>Good things for your everyday needs.</p>
+    </div>
+
+    <div class="shop-toolbar">
+
+        <label class="visually-hidden" for="productSearch">Search products</label>
+        <input
+            type="search"
+            id="productSearch"
+            placeholder="Search products..."
+        >
+
+        <div class="filters">
+            <button class="filter-chip active" data-filter="All">All</button>
+            <button class="filter-chip" data-filter="Staples">Staples</button>
+            <button class="filter-chip" data-filter="Spices">Spices</button>
+            <button class="filter-chip" data-filter="Dairy">Dairy</button>
+            <button class="filter-chip" data-filter="Snacks">Snacks</button>
+        </div>
+
+    </div>
+
+    <p class="results-line" id="resultCount"></p>
+
+    <div class="product-grid shop-grid" id="shopProducts"></div>
+
+    <div class="empty-state hidden" id="noProducts">
+        <h3>No products found!</h3>
+        <p>Try another search.</p>
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD PAGE -->
+<section class="page" id="page-dashboard">
+
+    <div class="page-heading">
+        <span class="eyebrow">YOUR PERSONAL ACCOUNT BOOK</span>
+        <h1>My <em>Khata.</em></h1>
+        <p>Manage your orders, payments and deliveries.</p>
+    </div>
+
+    <div class="summary-grid" id="summaryCards"></div>
+
+    <div class="dashboard-heading">
+        <div>
+            <h2>Recent Orders</h2>
+            <p>Track all your purchases.</p>
+        </div>
+
+        <button class="primary-btn" data-go="shop">
+            + New Order
+        </button>
+    </div>
+
+    <div class="table-card">
+
+        <div class="table-toolbar">
+            <strong>Order History</strong>
+
+            <select id="orderFilter">
+                <option value="all">All Orders</option>
+                <option value="due">Payment Due</option>
+                <option value="paid">Paid</option>
+                <option value="pending">Delivery Pending</option>
+                <option value="delivered">Delivered</option>
+            </select>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Order Number</th>
+                        <th>Items</th>
+                        <th>Price</th>
+                        <th>Paid</th>
+                        <th>Payment Status</th>
+                        <th>Delivery Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ordersTable"></tbody>
+            </table>
+        </div>
+
+        <div class="order-cards" id="orderCards"></div>
+
+        <div class="empty-state hidden" id="noOrders">
+            No orders found.
+        </div>
+
+    </div>
+
+    <p class="demo-note">
+        ⓘ Demo dashboard. Order and payment information is stored locally in your browser.
+    </p>
+
+</section>
+
+
+<!-- ABOUT US PAGE -->
+<section class="page" id="page-about">
+
+    <div class="page-heading">
+        <span class="eyebrow">MORE THAN A GROCERY STORE</span>
+        <h1>Rooted in the <em>Neighbourhood.</em></h1>
+        <p>Familiar faces, everyday essentials and trusted service.</p>
+    </div>
+
+    <div class="about-container">
+
+        <div class="about-art">
+            <div class="shop-sign">
+                ONLINE<br>
+                <strong>KHATA</strong>
+                <small>YOUR LOCAL STORE</small>
+            </div>
+
+            <div class="shelf">🌾 🥫 🫙 🍪 🥛 🍚</div>
+        </div>
+
+        <div class="about-content">
+            <span class="eyebrow">NAMASTE, NEIGHBOUR!</span>
+
+            <h2>Your Familiar Kirana, With a Fresh New Look.</h2>
+
+            <p>
+                Online Khata brings the convenience of online grocery
+                shopping while keeping the warmth of your local
+                neighbourhood shop.
+            </p>
+
+            <p>
+                Browse products, place orders and track your
+                payments and delivery through your dashboard.
+            </p>
+
+            <div class="contact-card">
+                <strong>📍 Your neighbourhood store</strong>
+                <span>Browse everyday essentials and place an order online.</span>
+                <span>Choose a payment preference at checkout.</span>
+                <span>Order and delivery status are available in your Khata dashboard.</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">
+        <strong>ONLINE KHATA</strong>
+        <small>APNI DUKAAN, APNA PARIVAAR</small>
+    </div>
+
+    <p>Made with ❤️ for the neighbourhood.</p>
+
+    <small>© <span id="year"></span> Online Khata</small>
+</footer>
+
+
+<!-- CART DRAWER -->
+<div class="overlay" id="cartOverlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+
+    <div class="drawer-header">
+        <h2 id="cartTitle">🛒 Shopping Cart</h2>
+        <button id="closeCart" class="close-btn">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div id="cartEmpty" class="cart-empty">
+        <span>🧺</span>
+        <h3>Your cart is empty</h3>
+        <p>Let's find something for your kitchen.</p>
+        <button class="primary-btn" id="continueShopping">
+            Browse Products
+        </button>
+    </div>
+
+    <div id="cartFooter" class="cart-footer hidden">
+        <div class="subtotal">
+            <span>Subtotal</span>
+            <strong id="cartSubtotal">₹0</strong>
+        </div>
+
+        <button class="primary-btn full-btn" id="checkoutButton">
+            Proceed to Checkout →
+        </button>
+    </div>
+
+</aside>
+
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-backdrop hidden" id="checkoutModal" aria-hidden="true">
+
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+
+        <div class="modal-heading">
+            <h2 id="checkoutTitle">Place Your Order</h2>
+            <button id="closeCheckout" class="close-btn">×</button>
+        </div>
+
+        <form id="checkoutForm">
+
+            <label>
+                Customer Name
+                <input name="customer" required placeholder="Your name">
+            </label>
+
+            <label>
+                Phone Number
+                <input name="phone" type="tel" required
+                pattern="[0-9+\-\s]{8,15}" placeholder="Phone number">
+            </label>
+
+            <label>
+                Delivery Address
+                <textarea name="address" required
+                placeholder="Enter your address"></textarea>
+            </label>
+
+            <label>
+                Payment Preference
+                <select name="payment">
+                    <option value="Pay on delivery">Cash on delivery</option>
+                    <option value="Pay later / Khata">Pay later / Khata</option>
+                    <option value="Already paid (demo)">Already paid (Demo)</option>
+                </select>
+            </label>
+
+            <div class="checkout-total">
+                <span>Order Total</span>
+                <strong id="checkoutTotal">₹0</strong>
+            </div>
+
+            <button class="primary-btn full-btn" type="submit">
+                Confirm Demo Order
+            </button>
+
+            <p class="form-note">
+                No real payment will be collected.
+            </p>
+
+        </form>
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
